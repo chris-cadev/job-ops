@@ -53,6 +53,7 @@ import {
 import {
   discoverJobsStep,
   filterNonTargetStep,
+  filterStaleListingsStep,
   importJobsStep,
   loadProfileStep,
   notifyPipelineWebhookStep,
@@ -438,6 +439,18 @@ export async function runPipeline(
       pipelineLogger.info("Target filter completed", {
         checked: targetFilter.checked,
         skipped: targetFilter.skipped,
+      });
+
+      // --- Stale listings filter: skip past-deadline or >30-day-old jobs ---
+      ensureNotCancelled(tenantId);
+      const staleFilter = await filterStaleListingsStep({
+        pipelineRunId: pipelineRun.id,
+        shouldCancel: () =>
+          getPipelineState(tenantId).cancelRequestedAt !== null,
+      });
+      pipelineLogger.info("Stale listings filter completed", {
+        checked: staleFilter.checked,
+        skipped: staleFilter.skipped,
       });
 
       let unprocessedJobs: import("@shared/types").Job[] = [];
