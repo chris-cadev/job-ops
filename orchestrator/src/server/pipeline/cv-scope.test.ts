@@ -42,6 +42,11 @@ vi.mock("./steps", () => ({
     skipped: 0,
     lastRunAt: new Date().toISOString(),
   })),
+  filterStaleListingsStep: vi.fn(async () => ({
+    checked: 0,
+    skipped: 0,
+    lastRunAt: new Date().toISOString(),
+  })),
   scoreJobsStep: vi.fn(async () => ({
     unprocessedJobs: [],
     scoredJobs: [],

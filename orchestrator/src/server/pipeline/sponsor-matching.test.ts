@@ -23,6 +23,7 @@ vi.mock("../services/scorer", () => ({
 // Mock the jobs repository
 vi.mock("../repositories/jobs", () => ({
   updateJob: vi.fn(),
+  getAllJobs: vi.fn(async () => []),
   getUnscoredDiscoveredJobs: vi.fn(),
   getDiscoveredJobs: vi.fn(),
   getJobById: vi.fn(),
@@ -39,6 +40,7 @@ vi.mock("../repositories/pipeline", () => ({
 vi.mock("../repositories/settings", () => ({
   getSetting: vi.fn().mockResolvedValue(null),
   getAllSettings: vi.fn().mockResolvedValue({}),
+  setSetting: vi.fn().mockResolvedValue(undefined),
 }));
 
 const now = new Date().toISOString();
