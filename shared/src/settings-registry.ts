@@ -909,6 +909,15 @@ export const settingsRegistry = {
       value ?? null,
   },
 
+  staleListingsFilterState: {
+    kind: "typed" as const,
+    schema: z.string().trim().max(4000),
+    default: (): string => "",
+    parse: parseNonEmptyStringOrNull,
+    serialize: (value: string | null | undefined): string | null =>
+      value ?? null,
+  },
+
   // --- Aliases ---
   jobspyLocation: {
     kind: "alias" as const,

@@ -279,6 +279,7 @@ export interface AppSettings {
   missingSalaryPenalty: Resolved<number>;
   autoSkipScoreThreshold: Resolved<number | null>;
   targetFilterState: Resolved<string>;
+  staleListingsFilterState: Resolved<string>;
 
   // Model variants (no own default, fallback to model.value):
   modelScorer: ModelResolved;

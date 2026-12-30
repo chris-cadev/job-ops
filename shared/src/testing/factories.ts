@@ -286,5 +286,6 @@ export const createAppSettings = (
   missingSalaryPenalty: { value: 10, default: 10, override: null },
   autoSkipScoreThreshold: { value: null, default: null, override: null },
   targetFilterState: { value: "", default: "", override: null },
+  staleListingsFilterState: { value: "", default: "", override: null },
   ...overrides,
 });
